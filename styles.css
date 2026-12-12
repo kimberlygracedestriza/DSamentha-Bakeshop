@@ -210,6 +210,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--p
 input[aria-invalid="true"] { border-color: var(--red); }
 .error { color: var(--red); font-size: 13px; margin-top: 6px; min-height: 0; }
 .error:empty { display: none; }
+.form-error { color: #FFD0DC; font-size: 14px; line-height: 1.5; }
+.form-error:empty { display: none; }
+.btn:disabled { opacity: .7; cursor: wait; transform: none; }
 
 .summary {
   flex: 1 1 300px; min-width: 0; position: sticky; top: 108px;
