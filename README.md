@@ -19,7 +19,6 @@ No build step: open `index.html` in a browser, or host the folder as-is (GitHub 
 - **Connect the order form.** It currently validates and shows a thank-you message, but doesn't send the order anywhere. In `script.js`, replace the `TODO` (where `order` is logged) with a call to your form service, e.g. Formspree, Google Apps Script → Google Sheet, Make/Zapier webhook, or a CRM form.
 - **Fill in placeholders** in `index.html`:
   - `[DATE]` (x2): Christmas and New Year order cutoffs
-  - `[FACEBOOK LINK]`: the bakeshop's Facebook page
 - **Prices** are set in two places: the size cards in `index.html` and the `data-price` attributes on the size options in the form.
 
 ## Publish on GitHub Pages
