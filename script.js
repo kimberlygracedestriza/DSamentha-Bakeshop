@@ -2,7 +2,7 @@
 
 // Paste your Google Apps Script Web app URL here (see README.md → "Connect the order form").
 // Leave it empty to test the form without saving orders.
-const ORDER_SHEET_URL = '';
+const ORDER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyAQ_CZ8YuCJ6eLqW1aiyiJU2yOgRp--q1Xq-hPG4s2n5HtDS-veYmeoEqVteO1J5rM/exec';
 
 (function () {
   const form = document.getElementById('orderForm');
