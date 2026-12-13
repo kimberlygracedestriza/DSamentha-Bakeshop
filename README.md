@@ -28,7 +28,7 @@ Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
 
 Every order placed on the website becomes a new row in a Google Sheet the owner can open on their phone or computer. Columns:
 
-Order ID · Date Received · **Source** (always "Website" for these orders) · Customer Name · Mobile Number · Flavor · Size · Quantity · Unit Price · Total · Occasion · Pickup Date · Pickup Time · Gift Tag Message · Status
+Order ID · Date Received · **Source** (always "Website" for these orders) · Customer Name · Mobile Number · Email Address · Flavor · Size · Quantity · Unit Price · Total · Occasion · Pickup Date · Pickup Time · Gift Tag Message · Status
 
 The **Source** column lets the owner keep walk-in, Messenger or phone orders in the same sheet and tell them apart: type "Walk-in", "Messenger" or "Phone" when adding those by hand. **Status** is a dropdown (New, Confirmed, Paid, Ready, Picked up, Cancelled) for tracking each order.
 
@@ -51,4 +51,5 @@ The **Source** column lets the owner keep walk-in, Messenger or phone orders in 
 - The script re-checks the flavor and size and recalculates the price itself, so a total can't be tampered with from the browser.
 - **Email alerts (optional):** in `Code.gs`, uncomment the `MailApp.sendEmail` lines and put in the owner's email address. After any change to the script, go to **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**. The URL stays the same.
 - **Phone alerts:** install the Google Sheets app and turn on notifications under **Tools → Notification settings** in the sheet (on a computer) to get notified when rows are added.
+- **Updating the script:** whenever `Code.gs` changes, paste the new version into the Apps Script editor, save, then **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**. The URL stays the same. If the sheet was made before the Email Address column existed, the script adds that column after Mobile Number on the next order.
 - If `ORDER_SHEET_URL` is left empty, the form still works for testing but orders are not saved.

@@ -14,6 +14,7 @@ const HEADERS = [
   'Source',
   'Customer Name',
   'Mobile Number',
+  'Email Address',
   'Flavor',
   'Size',
   'Quantity',
@@ -52,6 +53,7 @@ function doPost(e) {
       clean_(data.source || 'Website'),
       clean_(data.name),
       clean_(data.mobile),
+      clean_(data.email),
       data.flavor,
       data.size,
       qty,
@@ -91,8 +93,22 @@ function getOrdersSheet_() {
       .requireValueInList(['New', 'Confirmed', 'Paid', 'Ready', 'Picked up', 'Cancelled'], true)
       .build();
     sheet.getRange(2, HEADERS.length, 1000, 1).setDataValidation(rule);
+  } else {
+    addMissingEmailColumn_(sheet);
   }
   return sheet;
+}
+
+// Sheets made before the Email Address column existed get it added after Mobile Number,
+// so older rows stay lined up with the right headers.
+function addMissingEmailColumn_(sheet) {
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  if (headers.indexOf('Email Address') !== -1) return;
+  const mobileCol = headers.indexOf('Mobile Number') + 1;
+  if (mobileCol < 1) return;
+  sheet.insertColumnAfter(mobileCol);
+  sheet.getRange(1, mobileCol + 1).setValue('Email Address')
+    .setFontWeight('bold').setBackground('#D2336E').setFontColor('#FFFFFF');
 }
 
 // Keep text short and stop it from being read as a spreadsheet formula.

@@ -63,6 +63,8 @@ const ORDER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyAQ_CZ8YuCJ6eL
     let ok = true;
 
     ok = setError('name', name ? '' : 'Please enter your name.') && ok;
+    const email = document.getElementById('email').value.trim();
+    ok = setError('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? '' : 'Please enter a valid email address, e.g. juan@email.com.') && ok;
     ok = setError('mobile', /^(\+?63|0)9\d{9}$/.test(mobile) ? '' : 'Please enter a valid mobile number, e.g. 0917 123 4567.') && ok;
 
     let dateMsg = '';
@@ -109,6 +111,7 @@ const ORDER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyAQ_CZ8YuCJ6eL
       occasion: document.getElementById('occasion').value,
       name: document.getElementById('name').value.trim(),
       mobile: document.getElementById('mobile').value.trim(),
+      email: document.getElementById('email').value.trim(),
       pickupDate: dateInput.value,
       pickupTime: document.getElementById('time').value,
       giftTag: document.getElementById('tag').value.trim()
@@ -141,7 +144,7 @@ const ORDER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyAQ_CZ8YuCJ6eL
   document.getElementById('again').addEventListener('click', () => {
     form.reset();
     qty = 1;
-    ['name', 'mobile', 'date'].forEach((id) => setError(id, ''));
+    ['name', 'email', 'mobile', 'date'].forEach((id) => setError(id, ''));
     update();
     thankYou.hidden = true;
     form.hidden = false;

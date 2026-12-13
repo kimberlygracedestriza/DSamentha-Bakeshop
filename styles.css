@@ -200,11 +200,11 @@ legend { font-size: 16px; margin-bottom: 12px; }
 .qty button:hover { background: var(--blush-line); }
 .qty output { min-width: 40px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 20px; }
 
-input[type="text"], input[type="tel"], input[type="date"], select, textarea {
+input[type="text"], input[type="tel"], input[type="email"], input[type="date"], select, textarea {
   width: 100%; font-family: var(--font-body); font-size: 16px; color: var(--cocoa);
   border: 1.5px solid var(--blush-border); border-radius: 14px; background: var(--white);
 }
-input[type="text"], input[type="tel"], input[type="date"], select { height: 52px; padding: 0 16px; }
+input[type="text"], input[type="tel"], input[type="email"], input[type="date"], select { height: 52px; padding: 0 16px; }
 textarea { padding: 14px 16px; resize: vertical; }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 3px rgba(210, 51, 110, .18); }
 input[aria-invalid="true"] { border-color: var(--red); }
