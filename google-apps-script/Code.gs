@@ -38,6 +38,16 @@ const FLAVORS = ['Dark Choco', 'Salted Caramel'];
 const PAYMENT_METHODS = ['GCash', 'QR code', 'Cash on pickup'];
 const STATUSES = ['New', 'Payment to verify', 'Pay at pickup', 'Confirmed', 'Paid', 'Ready', 'Picked up', 'Cancelled'];
 
+/**
+ * Run this once from the Apps Script editor (choose "setupSheet" next to the Run button)
+ * to create the Orders tab or add any missing columns right away, without waiting for an order.
+ */
+function setupSheet() {
+  const sheet = getOrdersSheet_();
+  SpreadsheetApp.getActiveSpreadsheet().setActiveSheet(sheet);
+  Logger.log('Orders tab is ready with columns: ' + HEADERS.join(', '));
+}
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);

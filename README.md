@@ -54,7 +54,8 @@ The **Source** column lets the owner keep walk-in, Messenger or phone orders in 
    const ORDER_SHEET_URL = 'https://script.google.com/macros/s/AKfy…/exec';
    ```
    Commit and publish the site.
-6. **Test.** Place an order on the live site and go through checkout. An **Orders** tab appears in the sheet with the headers and your test row. Delete the test row afterwards.
+6. **Set up the columns.** In the Apps Script editor, pick **setupSheet** in the function dropdown next to **Run**, then click **Run**. The **Orders** tab appears with all the column headers.
+7. **Test.** Place an order on the live site and go through checkout. An **Orders** tab appears in the sheet with the headers and your test row. Delete the test row afterwards.
 
 **Payment screenshots** are saved in a Google Drive folder called **D' Samentha Payment Proofs** (created on the first upload), named by order ID. They stay private to the bakeshop's Google account; the sheet links to each one. When you deploy, Google asks for Drive permission as well as Sheets; allow both.
 
@@ -62,5 +63,5 @@ The **Source** column lets the owner keep walk-in, Messenger or phone orders in 
 - The script re-checks the flavor and size and recalculates the price itself, so a total can't be tampered with from the browser.
 - **Email alerts (optional):** in `Code.gs`, uncomment the `MailApp.sendEmail` lines and put in the owner's email address. After any change to the script, go to **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**. The URL stays the same.
 - **Phone alerts:** install the Google Sheets app and turn on notifications under **Tools → Notification settings** in the sheet (on a computer) to get notified when rows are added.
-- **Updating the script:** whenever `Code.gs` changes, paste the new version into the Apps Script editor, save, then **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**. The URL stays the same. If the sheet was made with an older version of the script, any new columns (Email Address, Payment Method, Payment Reference, Payment Proof) are added in the right place on the next order.
+- **Updating the script:** whenever `Code.gs` changes, paste the new version into the Apps Script editor, save, run **setupSheet** once to add any new columns, then **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**. Saving alone doesn't update the live form. The URL stays the same. If the sheet was made with an older version of the script, any new columns (Email Address, Payment Method, Payment Reference, Payment Proof) are added in the right place on the next order.
 - If `ORDER_SHEET_URL` is left empty, the form still works for testing but orders are not saved.
