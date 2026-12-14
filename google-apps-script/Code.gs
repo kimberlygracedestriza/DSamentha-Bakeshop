@@ -20,6 +20,8 @@ const HEADERS = [
   'Quantity',
   'Unit Price (PHP)',
   'Total (PHP)',
+  'Payment Method',
+  'Payment Reference',
   'Occasion',
   'Pickup Date',
   'Pickup Time',
@@ -30,6 +32,8 @@ const HEADERS = [
 // Only these values are accepted from the form.
 const PRICES = { Solo: 120, Petite: 300, Grande: 600 };
 const FLAVORS = ['Dark Choco', 'Salted Caramel'];
+const PAYMENT_METHODS = ['GCash', 'QR code', 'Cash on pickup'];
+const STATUSES = ['New', 'Payment to verify', 'Pay at pickup', 'Confirmed', 'Paid', 'Ready', 'Picked up', 'Cancelled'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -40,6 +44,8 @@ function doPost(e) {
     // Validate and recompute the price on the server so nobody can change it.
     if (FLAVORS.indexOf(data.flavor) === -1) throw new Error('Unknown flavor');
     if (!PRICES[data.size]) throw new Error('Unknown size');
+    if (PAYMENT_METHODS.indexOf(data.paymentMethod) === -1) throw new Error('Unknown payment method');
+    const payAtPickup = data.paymentMethod === 'Cash on pickup';
     const qty = Math.max(1, Math.min(99, parseInt(data.qty, 10) || 1));
     const unit = PRICES[data.size];
 
@@ -59,17 +65,19 @@ function doPost(e) {
       qty,
       unit,
       unit * qty,
+      data.paymentMethod,
+      payAtPickup ? '' : clean_(data.paymentReference),
       clean_(data.occasion),
       clean_(data.pickupDate),
       clean_(data.pickupTime),
       clean_(data.giftTag),
-      'New'
+      payAtPickup ? 'Pay at pickup' : 'Payment to verify'
     ]);
 
     // Optional: email the owner for every new order. Uncomment and set the address.
     // MailApp.sendEmail('owner@example.com', 'New cake order ' + orderId,
     //   data.name + ' ordered ' + qty + ' ' + data.size + ' ' + data.flavor +
-    //   ' for pickup ' + data.pickupDate + ' (' + data.pickupTime + ').');
+    //   ' for pickup ' + data.pickupDate + ' (' + data.pickupTime + '). Payment: ' + data.paymentMethod + '.');
 
     return json_({ ok: true, orderId: orderId });
   } catch (err) {
@@ -88,27 +96,27 @@ function getOrdersSheet_() {
     sheet.getRange(1, 1, 1, HEADERS.length)
       .setFontWeight('bold').setBackground('#D2336E').setFontColor('#FFFFFF');
     sheet.setFrozenRows(1);
-    // Status dropdown for the owner to track each order.
-    const rule = SpreadsheetApp.newDataValidation()
-      .requireValueInList(['New', 'Confirmed', 'Paid', 'Ready', 'Picked up', 'Cancelled'], true)
-      .build();
-    sheet.getRange(2, HEADERS.length, 1000, 1).setDataValidation(rule);
   } else {
-    addMissingEmailColumn_(sheet);
+    addMissingColumns_(sheet);
   }
+  // Status dropdown for the owner to track each order.
+  const rule = SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).build();
+  sheet.getRange(2, HEADERS.indexOf('Status') + 1, 1000, 1).setDataValidation(rule);
   return sheet;
 }
 
-// Sheets made before the Email Address column existed get it added after Mobile Number,
-// so older rows stay lined up with the right headers.
-function addMissingEmailColumn_(sheet) {
-  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
-  if (headers.indexOf('Email Address') !== -1) return;
-  const mobileCol = headers.indexOf('Mobile Number') + 1;
-  if (mobileCol < 1) return;
-  sheet.insertColumnAfter(mobileCol);
-  sheet.getRange(1, mobileCol + 1).setValue('Email Address')
-    .setFontWeight('bold').setBackground('#D2336E').setFontColor('#FFFFFF');
+// A sheet made with an older version of this script gets any new columns
+// (Email Address, Payment Method, Payment Reference) inserted in the right place,
+// so older rows stay lined up with their headers.
+function addMissingColumns_(sheet) {
+  for (let i = 0; i < HEADERS.length; i++) {
+    const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+    if (headers.indexOf(HEADERS[i]) !== -1) continue;
+    const prevCol = i === 0 ? 0 : headers.indexOf(HEADERS[i - 1]) + 1;
+    if (prevCol === 0) sheet.insertColumnBefore(1); else sheet.insertColumnAfter(prevCol);
+    sheet.getRange(1, prevCol + 1).setValue(HEADERS[i])
+      .setFontWeight('bold').setBackground('#D2336E').setFontColor('#FFFFFF');
+  }
 }
 
 // Keep text short and stop it from being read as a spreadsheet formula.

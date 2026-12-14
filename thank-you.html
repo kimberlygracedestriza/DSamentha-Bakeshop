@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank you for your order | D' Samentha Bakeshop</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Inter:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="flow-page">
+
+<header class="site-header">
+  <nav class="container nav" aria-label="Main">
+    <a href="index.html" class="nav-logo"><img src="images/logo.png" alt="D' Samentha Bakeshop home" width="64" height="64"></a>
+    <a href="index.html" class="back-link">Back to home</a>
+  </nav>
+</header>
+
+<main class="container flow-main">
+  <ol class="progress" aria-label="Order progress">
+    <li class="done"><span>1</span>Order details</li>
+    <li class="done"><span>2</span>Payment</li>
+    <li class="current" aria-current="step"><span>3</span>Confirmation</li>
+  </ol>
+
+  <!-- Shown when an order was just confirmed -->
+  <section class="confirm js-confirmed" hidden>
+    <div class="confirm-hero">
+      <img src="images/mascot.jpg" alt="" class="confirm-mascot">
+      <p class="script script-lg">Thank you<span class="js-first-name"></span>!</p>
+      <h1 class="flow-title">Your order is in</h1>
+      <p class="lead center-text">Order number <b class="order-id js-order-id"></b></p>
+      <p class="lead center-text js-next-step"></p>
+    </div>
+
+    <div class="confirm-grid">
+      <div class="card confirm-card">
+        <h2 class="panel-title">Order details</h2>
+        <dl class="details">
+          <div><dt>Cake</dt><dd class="js-item"></dd></div>
+          <div><dt>Quantity</dt><dd class="js-qty"></dd></div>
+          <div><dt>Occasion</dt><dd class="js-occasion"></dd></div>
+          <div class="js-tag-row" hidden><dt>Gift tag</dt><dd class="js-tag"></dd></div>
+          <div><dt>Payment</dt><dd class="js-payment"></dd></div>
+          <div class="js-ref-row" hidden><dt>Reference no.</dt><dd class="js-ref"></dd></div>
+          <div class="details-total"><dt>Total</dt><dd class="js-total"></dd></div>
+        </dl>
+      </div>
+
+      <div class="card confirm-card">
+        <h2 class="panel-title">Pickup</h2>
+        <dl class="details">
+          <div><dt>When</dt><dd class="js-pickup"></dd></div>
+          <div><dt>Where</dt><dd>D' Samentha Bakeshop<br>149 National Highway, San Pedro, Puerto Princesa, Palawan</dd></div>
+          <div><dt>Hours</dt><dd>Mon–Fri, 8:00 AM – 6:00 PM</dd></div>
+          <div><dt>Name</dt><dd class="js-name"></dd></div>
+          <div><dt>Contact</dt><dd class="js-contact"></dd></div>
+        </dl>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=D%27+Samentha+Bakeshop+149+National+Highway+San+Pedro+Puerto+Princesa+Palawan" target="_blank" rel="noopener" class="btn btn-outline btn-block">Get directions</a>
+      </div>
+    </div>
+
+    <p class="fine center-text">Please show your order number when you pick up. Keep your cake refrigerated.</p>
+    <div class="btn-row center-row">
+      <button type="button" class="btn btn-outline" onclick="window.print()">Save or print this page</button>
+      <a href="index.html" class="btn btn-primary">Back to home</a>
+    </div>
+  </section>
+
+  <!-- Shown if someone opens this page without a new order -->
+  <section class="confirm js-empty" hidden>
+    <div class="confirm-hero">
+      <img src="images/mascot.jpg" alt="" class="confirm-mascot">
+      <h1 class="flow-title">No new order here</h1>
+      <p class="lead center-text">If you already placed an order, check your email or messages for our confirmation. Otherwise, start a new one.</p>
+      <a href="index.html#order-form" class="btn btn-primary">Order a holiday cake</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="images/mascot.jpg" alt="">
+      <div>
+        <p class="script script-md">Merry Christmas &amp; a sweet New Year!</p>
+        <p>Baked with love by D' Samentha Bakeshop</p>
+      </div>
+    </div>
+    <a href="https://www.facebook.com/dsamentha" target="_blank" rel="noopener">Follow us on Facebook</a>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="thank-you.js"></script>
+</body>
+</html>

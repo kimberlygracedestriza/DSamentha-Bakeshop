@@ -1,8 +1,4 @@
-// D' Samentha Bakeshop — order form
-
-// Paste your Google Apps Script Web app URL here (see README.md → "Connect the order form").
-// Leave it empty to test the form without saving orders.
-const ORDER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyAQ_CZ8YuCJ6eLqW1aiyiJU2yOgRp--q1Xq-hPG4s2n5HtDS-veYmeoEqVteO1J5rM/exec';
+// D' Samentha Bakeshop — order form (step 1 of 3). Settings live in config.js.
 
 (function () {
   const form = document.getElementById('orderForm');
@@ -13,15 +9,10 @@ const ORDER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyAQ_CZ8YuCJ6eL
   const sumSize = document.getElementById('sumSize');
   const sumQty = document.getElementById('sumQty');
   const sumTotal = document.getElementById('sumTotal');
-  const thankYou = document.getElementById('thankYou');
-  const thankText = document.getElementById('thankText');
   const dateInput = document.getElementById('date');
-  const submitBtn = form.querySelector('button[type="submit"]');
-  const formError = document.getElementById('form-error');
 
   const MAX_QTY = 99;
   let qty = 1;
-  const peso = (n) => 'PHP ' + n.toLocaleString('en-PH');
 
   // Earliest pickup date: today
   const t = new Date();
@@ -77,25 +68,27 @@ const ORDER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyAQ_CZ8YuCJ6eL
     return ok;
   }
 
-  async function sendOrder(order) {
-    if (!ORDER_SHEET_URL) {
-      console.warn('ORDER_SHEET_URL is not set, so this order was not saved.', order);
-      return;
-    }
-    // text/plain keeps this a "simple" request, so Google Apps Script accepts it without a CORS preflight.
-    const res = await fetch(ORDER_SHEET_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(order)
+  // Coming back from checkout ("Edit order"): fill the form in again.
+  function restore() {
+    const saved = readStored(ORDER_KEY);
+    if (!saved) return;
+    const pick = (name, value) => {
+      const el = form.querySelector('input[name="' + name + '"][value="' + value + '"]');
+      if (el) el.checked = true;
+    };
+    pick('flavor', saved.flavor);
+    pick('size', saved.size);
+    qty = saved.qty || 1;
+    ['occasion', 'name', 'mobile', 'email', 'time'].forEach((id) => {
+      if (saved[id] != null) document.getElementById(id).value = saved[id];
     });
-    const result = await res.json();
-    if (!result.ok) throw new Error(result.error || 'Order not saved');
-    return result.orderId;
+    if (saved.pickupDate) dateInput.value = saved.pickupDate;
+    if (saved.pickupTime) document.getElementById('time').value = saved.pickupTime;
+    if (saved.giftTag) document.getElementById('tag').value = saved.giftTag;
   }
 
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    formError.textContent = '';
     if (!validate()) {
       const firstBad = form.querySelector('[aria-invalid="true"]');
       if (firstBad) firstBad.focus();
@@ -108,6 +101,8 @@ const ORDER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyAQ_CZ8YuCJ6eL
       flavor: o.flavor,
       size: o.size,
       qty: o.qty,
+      price: o.price,
+      total: o.total,
       occasion: document.getElementById('occasion').value,
       name: document.getElementById('name').value.trim(),
       mobile: document.getElementById('mobile').value.trim(),
@@ -117,39 +112,15 @@ const ORDER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyAQ_CZ8YuCJ6eL
       giftTag: document.getElementById('tag').value.trim()
     };
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending your order…';
-    let orderId;
     try {
-      orderId = await sendOrder(order);
+      sessionStorage.setItem(ORDER_KEY, JSON.stringify(order));
     } catch (err) {
-      console.error(err);
-      formError.textContent = "Sorry, we couldn't send your order. Please try again, or message us on Facebook.";
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Place order';
+      alert('Please turn off private browsing or allow site data, then try again.');
       return;
     }
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Place order';
-
-    thankText.textContent =
-      'We got your order for ' + o.qty + ' ' + o.size + ' ' + o.flavor + ' (' + peso(o.total) + ')' +
-      (orderId ? ', order number ' + orderId : '') + '. ' +
-      "We'll message you shortly to confirm your pickup at 149 National Highway, San Pedro, Puerto Princesa, Palawan.";
-    form.hidden = true;
-    thankYou.hidden = false;
-    thankYou.focus();
+    window.location.href = 'checkout.html';
   });
 
-  document.getElementById('again').addEventListener('click', () => {
-    form.reset();
-    qty = 1;
-    ['name', 'email', 'mobile', 'date'].forEach((id) => setError(id, ''));
-    update();
-    thankYou.hidden = true;
-    form.hidden = false;
-    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-
+  restore();
   update();
 })();

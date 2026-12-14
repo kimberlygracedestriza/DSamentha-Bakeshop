@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | D' Samentha Bakeshop</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Inter:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="flow-page">
+
+<header class="site-header">
+  <nav class="container nav" aria-label="Main">
+    <a href="index.html" class="nav-logo"><img src="images/logo.png" alt="D' Samentha Bakeshop home" width="64" height="64"></a>
+    <a href="index.html#order-form" class="back-link">← Edit order</a>
+  </nav>
+</header>
+
+<main class="container flow-main">
+  <ol class="progress" aria-label="Order progress">
+    <li class="done"><span>1</span>Order details</li>
+    <li class="current" aria-current="step"><span>2</span>Payment</li>
+    <li><span>3</span>Confirmation</li>
+  </ol>
+
+  <div class="flow-head">
+    <p class="script">Almost done</p>
+    <h1 class="flow-title">Checkout</h1>
+  </div>
+
+  <form id="checkoutForm" class="order-form" novalidate>
+    <div class="card form-card">
+      <fieldset>
+        <legend>How would you like to pay?</legend>
+        <div class="pay-options">
+          <label class="pay-option">
+            <input type="radio" name="payment" value="GCash" checked>
+            <span>
+              <b>GCash</b>
+              <small>Send money to our GCash number</small>
+            </span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payment" value="QR code">
+            <span>
+              <b>QR code</b>
+              <small>Scan with GCash, Maya or your bank app</small>
+            </span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payment" value="Cash on pickup">
+            <span>
+              <b>Cash on pickup</b>
+              <small>Pay at the shop when you collect</small>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="pay-panel" data-panel="GCash">
+        <h2 class="panel-title">Pay with GCash</h2>
+        <ol class="pay-steps">
+          <li>Open GCash and tap <b>Send</b> → <b>Express Send</b>.</li>
+          <li>Send <b class="js-total">PHP 0</b> to:
+            <div class="gcash-box">
+              <span class="gcash-number js-gcash-number"></span>
+              <span class="js-gcash-name"></span>
+              <button type="button" class="copy-btn" data-copy="gcash">Copy number</button>
+            </div>
+          </li>
+          <li>Enter the reference number from your GCash receipt below.</li>
+        </ol>
+      </div>
+
+      <div class="pay-panel" data-panel="QR code" hidden>
+        <h2 class="panel-title">Scan to pay</h2>
+        <div class="qr-wrap">
+          <img class="js-qr" src="images/payment-qr.png" alt="Payment QR code for D' Samentha Bakeshop" width="240" height="240">
+          <ol class="pay-steps">
+            <li>Open GCash, Maya or your bank app and choose <b>Scan QR</b>.</li>
+            <li>Scan this code and pay <b class="js-total">PHP 0</b>.</li>
+            <li>Enter the reference number from your receipt below.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="pay-panel" data-panel="Cash on pickup" hidden>
+        <h2 class="panel-title">Pay when you pick up</h2>
+        <p class="panel-text">Bring <b class="js-total">PHP 0</b> in cash when you collect your cake at our shop on your pickup date. We'll text you to confirm your order.</p>
+      </div>
+
+      <div class="field js-ref-field">
+        <label for="reference" class="label">Payment reference number</label>
+        <input id="reference" name="reference" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 1234 567 891011">
+        <span class="hint">You'll find it on your GCash or bank receipt.</span>
+        <span class="error" id="reference-error"></span>
+      </div>
+    </div>
+
+    <aside class="summary">
+      <h2 class="summary-title">Your order</h2>
+      <div class="sum-row"><span>Cake</span><b class="js-item"></b></div>
+      <div class="sum-row"><span>Quantity</span><b class="js-qty"></b></div>
+      <div class="sum-row"><span>Occasion</span><b class="js-occasion"></b></div>
+      <div class="sum-total"><span>Total</span><b class="js-total"></b></div>
+
+      <div class="sum-block">
+        <span class="sum-label">Pickup</span>
+        <b class="js-pickup"></b>
+        <span class="muted-light">149 National Highway, San Pedro, Puerto Princesa, Palawan</span>
+      </div>
+      <div class="sum-block">
+        <span class="sum-label">Customer</span>
+        <b class="js-name"></b>
+        <span class="muted-light js-contact"></span>
+      </div>
+      <div class="sum-block js-tag-block" hidden>
+        <span class="sum-label">Gift tag</span>
+        <span class="js-tag"></span>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="confirmBtn">Confirm order</button>
+      <p id="checkout-error" class="form-error" role="alert"></p>
+      <a href="index.html#order-form" class="edit-link">Edit order</a>
+    </aside>
+  </form>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="images/mascot.jpg" alt="">
+      <div>
+        <p class="script script-md">Merry Christmas &amp; a sweet New Year!</p>
+        <p>Baked with love by D' Samentha Bakeshop</p>
+      </div>
+    </div>
+    <a href="https://www.facebook.com/dsamentha" target="_blank" rel="noopener">Follow us on Facebook</a>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="checkout.js"></script>
+</body>
+</html>
