@@ -7,6 +7,8 @@
  */
 
 const SHEET_NAME = 'Orders';
+const PROOF_FOLDER = "D' Samentha Payment Proofs"; // Google Drive folder for payment screenshots
+const MAX_PROOF_BYTES = 8 * 1024 * 1024;
 
 const HEADERS = [
   'Order ID',
@@ -22,6 +24,7 @@ const HEADERS = [
   'Total (PHP)',
   'Payment Method',
   'Payment Reference',
+  'Payment Proof',
   'Occasion',
   'Pickup Date',
   'Pickup Time',
@@ -67,6 +70,7 @@ function doPost(e) {
       unit * qty,
       data.paymentMethod,
       payAtPickup ? '' : clean_(data.paymentReference),
+      payAtPickup ? '' : saveProof_(data.paymentProof, orderId),
       clean_(data.occasion),
       clean_(data.pickupDate),
       clean_(data.pickupTime),
@@ -106,7 +110,7 @@ function getOrdersSheet_() {
 }
 
 // A sheet made with an older version of this script gets any new columns
-// (Email Address, Payment Method, Payment Reference) inserted in the right place,
+// (Email Address, Payment Method, Payment Reference, Payment Proof) inserted in the right place,
 // so older rows stay lined up with their headers.
 function addMissingColumns_(sheet) {
   for (let i = 0; i < HEADERS.length; i++) {
@@ -117,6 +121,27 @@ function addMissingColumns_(sheet) {
     sheet.getRange(1, prevCol + 1).setValue(HEADERS[i])
       .setFontWeight('bold').setBackground('#D2336E').setFontColor('#FFFFFF');
   }
+}
+
+// Saves the customer's payment screenshot to the owner's Google Drive and returns its link.
+// The file stays private to the owner's Google account.
+function saveProof_(proof, orderId) {
+  if (!proof || !proof.data) return 'Not uploaded';
+  try {
+    const type = /^image\/(jpeg|png|webp)$/.test(proof.type) ? proof.type : 'image/jpeg';
+    const bytes = Utilities.base64Decode(proof.data);
+    if (bytes.length > MAX_PROOF_BYTES) return 'Too large, ask customer to resend';
+    const ext = type === 'image/png' ? 'png' : type === 'image/webp' ? 'webp' : 'jpg';
+    const blob = Utilities.newBlob(bytes, type, orderId + '-payment.' + ext);
+    return getProofFolder_().createFile(blob).getUrl();
+  } catch (err) {
+    return 'Upload failed, ask customer to resend';
+  }
+}
+
+function getProofFolder_() {
+  const found = DriveApp.getFoldersByName(PROOF_FOLDER);
+  return found.hasNext() ? found.next() : DriveApp.createFolder(PROOF_FOLDER);
 }
 
 // Keep text short and stop it from being read as a spreadsheet formula.

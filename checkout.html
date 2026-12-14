@@ -72,7 +72,7 @@
               <button type="button" class="copy-btn" data-copy="gcash">Copy number</button>
             </div>
           </li>
-          <li>Enter the reference number from your GCash receipt below.</li>
+          <li>Take a screenshot of your GCash receipt and upload it below.</li>
         </ol>
       </div>
 
@@ -83,7 +83,7 @@
           <ol class="pay-steps">
             <li>Open GCash, Maya or your bank app and choose <b>Scan QR</b>.</li>
             <li>Scan this code and pay <b class="js-total">PHP 0</b>.</li>
-            <li>Enter the reference number from your receipt below.</li>
+            <li>Take a screenshot of your receipt and upload it below.</li>
           </ol>
         </div>
       </div>
@@ -93,11 +93,31 @@
         <p class="panel-text">Bring <b class="js-total">PHP 0</b> in cash when you collect your cake at our shop on your pickup date. We'll text you to confirm your order.</p>
       </div>
 
-      <div class="field js-ref-field">
-        <label for="reference" class="label">Payment reference number</label>
-        <input id="reference" name="reference" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 1234 567 891011">
-        <span class="hint">You'll find it on your GCash or bank receipt.</span>
-        <span class="error" id="reference-error"></span>
+      <div class="js-proof-fields">
+        <div class="field">
+          <span class="label" id="proof-label">Upload your payment screenshot</span>
+          <label class="dropzone js-dropzone" for="proof">
+            <input id="proof" name="proof" type="file" accept="image/*" aria-describedby="proof-hint proof-error">
+            <span class="dropzone-empty">
+              <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D2336E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <b>Tap to upload a screenshot</b>
+              <small>Your GCash or bank receipt showing the amount and reference number</small>
+            </span>
+            <span class="dropzone-preview" hidden>
+              <img class="js-proof-img" alt="Your payment screenshot">
+              <span class="proof-meta"><b class="js-proof-name"></b><small>Tap to change</small></span>
+            </span>
+          </label>
+          <span class="hint" id="proof-hint">JPG or PNG. Make sure the amount and reference number are readable.</span>
+          <span class="error" id="proof-error"></span>
+        </div>
+
+        <div class="field">
+          <label for="reference" class="label">Reference number <span class="muted">(optional)</span></label>
+          <input id="reference" name="reference" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 1234 567 891011">
+          <span class="hint">It helps us find your payment faster.</span>
+          <span class="error" id="reference-error"></span>
+        </div>
       </div>
     </div>
 

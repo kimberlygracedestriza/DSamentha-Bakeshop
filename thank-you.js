@@ -23,6 +23,7 @@
   setText('.js-contact', o.mobile + ' · ' + o.email);
   if (o.giftTag) { setText('.js-tag', '“' + o.giftTag + '”'); show('.js-tag-row'); }
   if (o.paymentReference) { setText('.js-ref', o.paymentReference); show('.js-ref-row'); }
+  if (o.proofUploaded) show('.js-proof-row');
 
   const next = o.paymentMethod === 'Cash on pickup'
     ? 'Please bring ' + peso(o.total) + ' in cash when you pick up. We\'ll text you to confirm your order.'
